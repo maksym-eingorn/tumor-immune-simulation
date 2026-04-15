@@ -1,0 +1,137 @@
+# Tumor–Immune Cell Interaction Simulation
+
+A Python-based stochastic simulation of tumor growth, immune attack, cellular adaptation, and clonal reinforcement on a two-dimensional grid.
+
+## Overview
+
+This project models the interaction between tumor cells and immune cells on a 2D lattice. The current simulation includes:
+
+- tumor proliferation
+- spontaneous tumor cell death
+- immune cell movement
+- immune attack on neighboring tumor cells
+- immune learning and clonal expansion after successful attacks
+- reduced immune effectiveness after failed attacks
+- tumor adaptation after surviving immune pressure
+
+The model is intentionally simplified but biologically inspired. Its main purpose is to capture adaptive dynamics, local stochastic interactions, and selective pressure in a clear and modular Python codebase.
+
+## Biological Motivation
+
+The project explores a simplified computational analogue of several important biological ideas:
+
+- tumor evolution under immune pressure
+- reinforcement of effective immune cell behavior after cytotoxic events
+- clonal expansion of successful immune cells
+- tumor adaptation toward greater proliferation and survival
+
+It is broadly inspired by concepts from:
+
+- cancer evolutionary dynamics
+- immune surveillance
+- selective pressure and resistant clone emergence
+- agent-based and spatial computational biology
+
+The goal is not clinical realism. Instead, the aim is to provide a readable, extensible, biologically motivated simulation that demonstrates scientific programming and modular software design in Python.
+
+## Project Structure
+
+`main.py` — program entry point\
+`simulation.py` — simulation control loop\
+`grid.py` — spatial grid logic, timestep updates, and cell interactions\
+`cell.py` — `TumorCell` and `ImmuneCell` classes\
+`constants.py` — tunable biological and simulation parameters\
+`utils.py` — text-based grid visualization helper
+
+## How It Works
+
+The simulation proceeds in discrete timesteps. During each timestep:
+
+- tumor cells may die or divide
+- immune cells inspect neighboring positions
+- if adjacent to a tumor cell, an immune cell attempts a single attack
+- successful attacks increase immune learning
+- failed attacks increase tumor adaptation
+- immune cells may clone after cytotoxic events
+- if no attack occurs, immune cells may move to an empty neighboring position
+
+The update scheme uses a randomized sequential order together with start-of-step snapshot protection. This reduces deterministic positional bias and prevents the same cell from being processed more than once within a timestep, while still allowing live-grid interactions during the update.
+
+## How to Run
+
+Run the simulation from the project directory with:
+
+`python main.py`
+
+The program prints the grid every `PRINT_INTERVAL` timesteps.
+
+Legend:
+
+`T` = tumor cell\
+`I` = immune cell\
+`.` = empty space
+
+## Key Modeling Features
+
+### Tumor adaptation
+
+Tumor cells track two adaptive traits:
+
+- division boost
+- death resistance
+
+These traits increase after failed immune attacks, representing selective pressure toward more aggressive and more persistent tumor behavior.
+
+### Immune learning
+
+Immune cells track the learning level.
+
+Successful attacks increase learning, which improves future cytotoxic event probability. Failed attacks reduce learning modestly.
+
+### Randomized sequential update
+
+Cells are processed in shuffled order each timestep. This helps reduce fixed geometric bias that would arise from always scanning the grid in the same order.
+
+### Typed, modular Python design
+
+The codebase is split into small focused modules and uses type hints throughout, making the project easier to read, maintain, and extend.
+
+## Current Limitations
+
+This is a deliberately simplified model. It does not currently include, in particular:
+
+- nutrient competition
+- quiescent tumor states
+- necrosis
+- microenvironmental effects
+- heterogeneous immune cell subtypes
+- immune exhaustion
+- treatment protocols
+
+In addition, the update scheme is intentionally a simplified randomized sequential approximation rather than a fully synchronous biophysical simulation.
+
+## Planned Future Extensions
+
+Future releases may add features such as:
+
+- early stopping rules
+- colored visualization and animation
+- treatment protocols
+- statistics and time-series tracking
+- CSV data export
+- Jupyter notebook analysis
+
+These extensions are intended to build on the current codebase while preserving its modular structure.
+
+## Why This Project
+
+This project demonstrates Python programming, scientific modeling, and clean software structure. It emphasizes:
+
+- object-oriented design
+- modular architecture
+- typed Python code
+- stochastic simulation methods
+- biologically motivated abstractions
+- readability and extensibility
+
+It shows how scientific ideas can be translated into working code, how a multi-file Python project can be organized clearly, and how meaningful extensions can be incorporated.

@@ -51,6 +51,13 @@ class Grid:
                     neighbors.append((nx, ny))
         return neighbors
 
+    def get_empty_neighbors(self, x: int, y: int) -> list[tuple[int, int]]:
+        """Return empty neighboring coordinates around a grid position."""
+        return [
+            (nx, ny) for nx, ny in self.get_neighbors(x, y)
+            if self.grid[nx][ny] is None
+        ]
+
     def step(self) -> None:
         """
         Update start-of-step tumor and immune cells for one timestep
@@ -72,10 +79,7 @@ class Grid:
                 if cell.attempt_die():
                     self.grid[x][y] = None  # tumor cell dies
                 elif cell.attempt_divide():
-                    empty_neighbors = [
-                        (nx, ny) for (nx, ny) in self.get_neighbors(x, y)
-                        if self.grid[nx][ny] is None
-                    ]
+                    empty_neighbors = self.get_empty_neighbors(x, y)
                     if empty_neighbors:
                         nx, ny = random.choice(empty_neighbors)
                         new_tumor_cell = TumorCell(nx, ny)
@@ -109,11 +113,7 @@ class Grid:
 
                             # Attempt to clone after successful attack
                             if cell.attempt_clone():
-                                empty_neighbors = [
-                                    (ex, ey) for (ex, ey)
-                                    in self.get_neighbors(x, y)
-                                    if self.grid[ex][ey] is None
-                                ]
+                                empty_neighbors = self.get_empty_neighbors(x, y)
                                 if empty_neighbors:
                                     ex, ey = random.choice(empty_neighbors)
                                     clone = ImmuneCell(ex, ey)

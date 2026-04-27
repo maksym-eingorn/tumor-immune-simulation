@@ -1,12 +1,17 @@
 # simulation.py
 
+import random
+import constants
 from grid import Grid
 from utils import print_grid
-import constants
 
 
 def run_simulation() -> None:
     """Run the tumor-immune simulation."""
+
+    # Set random seed for reproducibility
+    if constants.RANDOM_SEED is not None:
+        random.seed(constants.RANDOM_SEED)
 
     # Initialize the grid
     grid = Grid()

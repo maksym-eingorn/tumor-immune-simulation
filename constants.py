@@ -6,6 +6,8 @@
 STEPS = 100
 # Print the grid every N timesteps
 PRINT_INTERVAL = 10
+# Random seed for reproducible runs; use None for a fresh random run
+RANDOM_SEED = 42
 
 # --- Grid geometry ---
 

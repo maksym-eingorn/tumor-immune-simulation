@@ -54,6 +54,7 @@ The simulation proceeds in discrete timesteps. During each timestep:
 - failed attacks increase tumor adaptation
 - immune cells may clone after cytotoxic events
 - if no attack occurs, immune cells may move to an empty neighboring position
+- the simulation stops early if the tumor is eradicated or reaches the grid boundary
 
 The update scheme uses a randomized sequential order together with start-of-step snapshot protection. This reduces deterministic positional bias and prevents the same cell from being processed more than once within a timestep, while still allowing live-grid interactions during the update.
 
@@ -63,7 +64,7 @@ Run the simulation from the project directory with:
 
 `python main.py`
 
-The program prints the grid every `PRINT_INTERVAL` timesteps.
+The program prints the grid every `PRINT_INTERVAL` timesteps and may terminate early if one of the stopping conditions is met.
 
 Legend:
 
@@ -114,7 +115,6 @@ In addition, the update scheme is intentionally a simplified randomized sequenti
 
 Future releases may add features such as:
 
-- early stopping rules
 - colored visualization and animation
 - treatment protocols
 - statistics and time-series tracking

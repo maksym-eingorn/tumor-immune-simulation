@@ -58,6 +58,26 @@ class Grid:
             if self.grid[nx][ny] is None
         ]
 
+    def has_tumor_cells(self) -> bool:
+        """Return True if at least one tumor cell is present on the grid."""
+        return any(
+            isinstance(cell, TumorCell)
+            for column in self.grid
+            for cell in column
+        )
+
+    def tumor_reached_border(self) -> bool:
+        """Return True if any tumor cell occupies a border position."""
+        for x in range(self.size):
+            for y in range(self.size):
+                if (
+                        isinstance(self.grid[x][y], TumorCell) and
+                        (x == 0 or x == self.size - 1 or
+                         y == 0 or y == self.size - 1)
+                ):
+                    return True
+        return False
+
     def step(self) -> None:
         """
         Update start-of-step tumor and immune cells for one timestep

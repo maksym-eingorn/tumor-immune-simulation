@@ -9,6 +9,17 @@ PRINT_INTERVAL = 10
 # Random seed for reproducible runs; use None for a fresh random run
 RANDOM_SEED = 42
 
+# --- Visualization ---
+
+# Show a colored final grid after the simulation ends
+ENABLE_VISUALIZATION = True
+# Save an animated GIF of the simulation
+SAVE_ANIMATION = True
+# Collect one animation frame every N timesteps
+ANIMATION_INTERVAL = 1
+# Output filename for the animation
+ANIMATION_FILENAME = "tumor_immune_simulation.gif"
+
 # --- Grid geometry ---
 
 # Side length of the square grid

@@ -41,7 +41,10 @@ The goal is not clinical realism. Instead, the aim is to provide a readable, ext
 `grid.py` — spatial grid logic, timestep updates, and cell interactions\
 `cell.py` — `TumorCell` and `ImmuneCell` classes\
 `constants.py` — tunable biological and simulation parameters\
-`utils.py` — text-based grid visualization helper
+`utils.py` — text-based grid printing helper\
+`visualization.py` — colored grid visualization and animation helpers\
+`validation.py` — validation of biological and simulation parameters\
+`requirements.txt` — Python dependencies for visualization and animation
 
 ## How It Works
 
@@ -60,7 +63,11 @@ The update scheme uses a randomized sequential order together with start-of-step
 
 ## How to Run
 
-Run the simulation from the project directory with:
+Install dependencies from the project directory with:
+
+`pip install -r requirements.txt`
+
+Run the simulation with:
 
 `python main.py`
 
@@ -71,6 +78,16 @@ Legend:
 `T` = tumor cell\
 `I` = immune cell\
 `.` = empty space
+
+If `ENABLE_VISUALIZATION` is `True`, the simulation displays a colored final grid. If `SAVE_ANIMATION` is `True`, it saves an animated GIF using `ANIMATION_FILENAME` as the output filename.
+
+Visualization colors:
+
+- red = tumor cell
+- darker red = stronger tumor adaptation
+- green = immune cell
+- darker green = higher immune learning
+- white = empty space
 
 ## Key Modeling Features
 
@@ -92,6 +109,10 @@ Successful attacks increase learning, which improves future cytotoxic event prob
 ### Randomized sequential update
 
 Cells are processed in shuffled order each timestep. This helps reduce fixed geometric bias that would arise from always scanning the grid in the same order.
+
+### Colored visualization and animation
+
+The project can display a colored final grid and save an animated GIF of the simulation. Tumor cells are shown in red and immune cells in green, with color intensity reflecting tumor adaptation and immune learning.
 
 ### Typed, modular Python design
 
@@ -115,7 +136,6 @@ In addition, the update scheme is intentionally a simplified randomized sequenti
 
 Future releases may add features such as:
 
-- colored visualization and animation
 - treatment protocols
 - statistics and time-series tracking
 - CSV data export

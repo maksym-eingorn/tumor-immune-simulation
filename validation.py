@@ -15,6 +15,14 @@ def _ensure_integer(
         raise ValueError(f"{name} must be >= {minimum}, got {value}.")
 
 
+def _ensure_boolean(name: str, value: object) -> None:
+    """Validate that a constant is a Boolean value."""
+    if not isinstance(value, bool):
+        raise ValueError(
+            f"{name} must be a Boolean value, got {type(value).__name__}."
+        )
+
+
 def _ensure_number(
     name: str, value: object, minimum: float | None = None
 ) -> None:
@@ -25,6 +33,14 @@ def _ensure_number(
         )
     if minimum is not None and value < minimum:
         raise ValueError(f"{name} must be >= {minimum}, got {value}.")
+
+
+def _ensure_nonempty_string(name: str, value: object) -> None:
+    """Validate that a constant is a nonempty string."""
+    if not isinstance(value, str) or not value:
+        raise ValueError(
+            f"{name} must be a nonempty string, got {type(value).__name__}."
+        )
 
 
 def _ensure_probability(name: str, value: object) -> None:
@@ -44,6 +60,24 @@ def validate_constants() -> None:
 
     if constants.RANDOM_SEED is not None:
         _ensure_integer("RANDOM_SEED", constants.RANDOM_SEED, minimum=0)
+
+    # --- Visualization ---
+
+    _ensure_boolean(
+        "ENABLE_VISUALIZATION", constants.ENABLE_VISUALIZATION
+    )
+    _ensure_boolean("SAVE_ANIMATION", constants.SAVE_ANIMATION)
+    _ensure_integer(
+        "ANIMATION_INTERVAL", constants.ANIMATION_INTERVAL, minimum=1
+    )
+    _ensure_nonempty_string(
+        "ANIMATION_FILENAME", constants.ANIMATION_FILENAME
+    )
+    if not constants.ANIMATION_FILENAME.lower().endswith(".gif"):
+        raise ValueError(
+            f"ANIMATION_FILENAME must end with .gif, "
+            f"got {constants.ANIMATION_FILENAME!r}."
+        )
 
     # --- Grid geometry ---
 

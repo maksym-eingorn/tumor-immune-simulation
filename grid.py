@@ -78,7 +78,7 @@ class Grid:
                     return True
         return False
 
-    def step(self) -> None:
+    def step(self, treatment_death_boost: float = 0.0) -> None:
         """
         Update start-of-step tumor and immune cells for one timestep
         in randomized sequential order using live-grid interactions.
@@ -96,7 +96,7 @@ class Grid:
                 continue
 
             if isinstance(cell, TumorCell):
-                if cell.attempt_die():
+                if cell.attempt_die(treatment_death_boost):
                     self.grid[x][y] = None  # tumor cell dies
                 elif cell.attempt_divide():
                     empty_neighbors = self.get_empty_neighbors(x, y)

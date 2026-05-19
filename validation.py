@@ -79,6 +79,35 @@ def validate_constants() -> None:
             f"got {constants.ANIMATION_FILENAME!r}."
         )
 
+    # --- Treatment protocol ---
+
+    _ensure_boolean("TREATMENT_ENABLED", constants.TREATMENT_ENABLED)
+    _ensure_integer(
+        "TREATMENT_START_STEP", constants.TREATMENT_START_STEP, minimum=0
+    )
+    _ensure_integer(
+        "TREATMENT_INTERVAL", constants.TREATMENT_INTERVAL, minimum=1
+    )
+    _ensure_integer(
+        "TREATMENT_DURATION", constants.TREATMENT_DURATION, minimum=1
+    )
+    _ensure_probability(
+        "TREATMENT_TUMOR_DEATH_BOOST",
+        constants.TREATMENT_TUMOR_DEATH_BOOST
+    )
+
+    if constants.TREATMENT_DURATION > constants.TREATMENT_INTERVAL:
+        raise ValueError(
+            "TREATMENT_DURATION must be <= TREATMENT_INTERVAL so that "
+            "treatment pulses do not overlap."
+        )
+
+    if constants.TREATMENT_START_STEP > constants.STEPS:
+        raise ValueError(
+            "TREATMENT_START_STEP must be <= STEPS so that treatment can occur "
+            "during the simulation."
+        )
+
     # --- Grid geometry ---
 
     _ensure_integer("GRID_SIZE", constants.GRID_SIZE, minimum=3)

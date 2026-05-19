@@ -20,6 +20,20 @@ ANIMATION_INTERVAL = 1
 # Output filename for the animation
 ANIMATION_FILENAME = "tumor_immune_simulation.gif"
 
+# --- Treatment protocol ---
+
+# Enable scheduled cytotoxic treatment pulses
+TREATMENT_ENABLED = True
+# First timestep at which treatment can become active
+TREATMENT_START_STEP = 20
+# Number of timesteps between treatment pulses
+TREATMENT_INTERVAL = 10
+# Number of timesteps each treatment pulse remains active
+TREATMENT_DURATION = 3
+# Additional tumor death probability during active treatment
+# Recommended range: 0.01 to 0.05
+TREATMENT_TUMOR_DEATH_BOOST = 0.02
+
 # --- Grid geometry ---
 
 # Side length of the square grid

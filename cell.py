@@ -21,10 +21,11 @@ class TumorCell:
         adjusted_prob = min(max(adjusted_prob, 0.0), 1.0)
         return random.random() < adjusted_prob
 
-    def attempt_die(self) -> bool:
+    def attempt_die(self, treatment_death_boost: float = 0.0) -> bool:
         """Return True if the cell dies this step."""
-        adjusted_prob = constants.TUMOR_DEATH_PROBABILITY * (
-            1 - self.memory["death_resistance"]
+        adjusted_prob = (
+            (constants.TUMOR_DEATH_PROBABILITY + treatment_death_boost) *
+            (1 - self.memory["death_resistance"])
         )
         adjusted_prob = min(max(adjusted_prob, 0.0), 1.0)
         return random.random() < adjusted_prob

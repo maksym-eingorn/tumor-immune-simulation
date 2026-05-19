@@ -2,6 +2,7 @@
 
 import random
 import constants
+from treatment import get_treatment_death_boost, is_treatment_active
 from validation import validate_constants
 from grid import Grid
 from utils import print_grid
@@ -24,6 +25,7 @@ def run_simulation() -> None:
     grid.seed_immune_cells()
 
     animation_frames = []
+    step = 0
 
     # Run the simulation over time
     for step in range(constants.STEPS + 1):
@@ -44,7 +46,13 @@ def run_simulation() -> None:
             break
 
         if step < constants.STEPS:
-            grid.step()
+            treatment_death_boost = get_treatment_death_boost(step)
+
+            if is_treatment_active(step):
+                print(f"Treatment is active at step {step}.")
+                print()
+
+            grid.step(treatment_death_boost)
 
     if constants.SAVE_ANIMATION:
         save_animation(animation_frames, constants.ANIMATION_FILENAME)

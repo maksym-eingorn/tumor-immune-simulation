@@ -13,6 +13,7 @@ This project models the interaction between tumor cells and immune cells on a 2D
 - immune learning and clonal expansion after successful attacks
 - reduced immune effectiveness after failed attacks
 - tumor adaptation after surviving immune pressure
+- scheduled cytotoxic treatment pulses
 
 The model is intentionally simplified but biologically inspired. Its main purpose is to capture adaptive dynamics, local stochastic interactions, and selective pressure in a clear and modular Python codebase.
 
@@ -38,6 +39,7 @@ The goal is not clinical realism. Instead, the aim is to provide a readable, ext
 
 `main.py` — program entry point\
 `simulation.py` — simulation control loop\
+`treatment.py` — treatment protocol logic\
 `grid.py` — spatial grid logic, timestep updates, and cell interactions\
 `cell.py` — `TumorCell` and `ImmuneCell` classes\
 `constants.py` — tunable biological and simulation parameters\
@@ -51,6 +53,7 @@ The goal is not clinical realism. Instead, the aim is to provide a readable, ext
 The simulation proceeds in discrete timesteps. During each timestep:
 
 - tumor cells may die or divide
+- scheduled cytotoxic treatment pulses increase tumor cell death probability when treatment is active
 - immune cells inspect neighboring positions
 - if adjacent to a tumor cell, an immune cell attempts a single attack
 - successful attacks increase immune learning
@@ -89,6 +92,8 @@ Visualization colors:
 - darker green = higher immune learning
 - white = empty space
 
+If `TREATMENT_ENABLED` is `True`, treatment pulses are applied according to `TREATMENT_START_STEP`, `TREATMENT_INTERVAL`, and `TREATMENT_DURATION`.
+
 ## Key Modeling Features
 
 ### Tumor adaptation
@@ -99,6 +104,12 @@ Tumor cells track two adaptive traits:
 - death resistance
 
 These traits increase after failed immune attacks, representing selective pressure toward more aggressive and more persistent tumor behavior.
+
+### Treatment protocol
+
+The project includes scheduled cytotoxic treatment pulses that increase tumor cell death probability during active treatment windows.
+
+Tumor death resistance reduces both baseline and treatment-induced death probability.
 
 ### Immune learning
 
@@ -128,7 +139,6 @@ This is a deliberately simplified model. It does not currently include, in parti
 - microenvironmental effects
 - heterogeneous immune cell subtypes
 - immune exhaustion
-- treatment protocols
 
 In addition, the update scheme is intentionally a simplified randomized sequential approximation rather than a fully synchronous biophysical simulation.
 
@@ -136,7 +146,6 @@ In addition, the update scheme is intentionally a simplified randomized sequenti
 
 Future releases may add features such as:
 
-- treatment protocols
 - statistics and time-series tracking
 - CSV data export
 - Jupyter notebook analysis

@@ -78,11 +78,22 @@ class Grid:
                     return True
         return False
 
-    def step(self, treatment_death_boost: float = 0.0) -> None:
+    def step(self, treatment_death_boost: float = 0.0) -> dict[str, int]:
         """
         Update start-of-step tumor and immune cells for one timestep
         in randomized sequential order using live-grid interactions.
         """
+        event_counts = {
+            "tumor_divisions": 0,
+            "tumor_deaths": 0,
+            "tumor_deaths_during_treatment": 0,
+            "immune_attacks": 0,
+            "successful_attacks": 0,
+            "failed_attacks": 0,
+            "immune_clones": 0,
+            "immune_moves": 0,
+        }
+
         grid_snapshot = [row[:] for row in self.grid]
 
         positions = [(x, y) for x in range(self.size) for y in range(self.size)]
@@ -98,6 +109,10 @@ class Grid:
             if isinstance(cell, TumorCell):
                 if cell.attempt_die(treatment_death_boost):
                     self.grid[x][y] = None  # tumor cell dies
+                    event_counts["tumor_deaths"] += 1
+
+                    if treatment_death_boost > 0:
+                        event_counts["tumor_deaths_during_treatment"] += 1
                 elif cell.attempt_divide():
                     empty_neighbors = self.get_empty_neighbors(x, y)
                     if empty_neighbors:
@@ -111,6 +126,7 @@ class Grid:
                             cell.memory["death_resistance"]
                         )
                         self.grid[nx][ny] = new_tumor_cell
+                        event_counts["tumor_divisions"] += 1
 
             elif isinstance(cell, ImmuneCell):
                 neighbors = self.get_neighbors(x, y)
@@ -121,8 +137,11 @@ class Grid:
                 for nx, ny in neighbors:
                     neighbor_cell = self.grid[nx][ny]
                     if isinstance(neighbor_cell, TumorCell):
+                        event_counts["immune_attacks"] += 1
+
                         if cell.attempt_attack():
                             self.grid[nx][ny] = None  # tumor cell killed
+                            event_counts["successful_attacks"] += 1
 
                             # Immune cell learns
                             cell.learning = min(
@@ -140,8 +159,10 @@ class Grid:
                                     # Inherit parent's learning
                                     clone.learning = cell.learning
                                     self.grid[ex][ey] = clone
+                                    event_counts["immune_clones"] += 1
 
                         else:  # failed attack
+                            event_counts["failed_attacks"] += 1
 
                             # Tumor cell adapts
                             neighbor_cell.memory["division_boost"] = min(
@@ -175,3 +196,6 @@ class Grid:
                         self.grid[nx][ny] = cell  # move immune cell
                         self.grid[x][y] = None    # clear old spot
                         cell.x, cell.y = nx, ny   # update cell's position
+                        event_counts["immune_moves"] += 1
+
+        return event_counts

@@ -40,6 +40,7 @@ The goal is not clinical realism. Instead, the aim is to provide a readable, ext
 `main.py` — program entry point\
 `simulation.py` — simulation control loop\
 `treatment.py` — treatment protocol logic\
+`stats.py` — simulation statistics and summary reporting\
 `grid.py` — spatial grid logic, timestep updates, and cell interactions\
 `cell.py` — `TumorCell` and `ImmuneCell` classes\
 `constants.py` — tunable biological and simulation parameters\
@@ -60,6 +61,7 @@ The simulation proceeds in discrete timesteps. During each timestep:
 - failed attacks increase tumor adaptation
 - immune cells may clone after cytotoxic events
 - if no attack occurs, immune cells may move to an empty neighboring position
+- simulation statistics are recorded for cell counts, adaptive traits, treatment activity, and event totals
 - the simulation stops early if the tumor is eradicated or reaches the grid boundary
 
 The update scheme uses a randomized sequential order together with start-of-step snapshot protection. This reduces deterministic positional bias and prevents the same cell from being processed more than once within a timestep, while still allowing live-grid interactions during the update.
@@ -74,7 +76,7 @@ Run the simulation with:
 
 `python main.py`
 
-The program prints the grid every `PRINT_INTERVAL` timesteps and may terminate early if one of the stopping conditions is met.
+The program prints the grid every `PRINT_INTERVAL` timesteps and may terminate early if one of the stopping conditions is met. At the end of each run, the program prints a simulation summary with the stop reason, final cell counts, adaptive trait averages, and cumulative event counts.
 
 Legend:
 
@@ -111,6 +113,10 @@ The project includes scheduled cytotoxic treatment pulses that increase tumor ce
 
 Tumor death resistance reduces both baseline and treatment-induced death probability.
 
+### Simulation statistics
+
+The project tracks cell counts, mean tumor adaptation, mean immune learning, treatment activity, and cumulative event counts over time. At the end of each run, it prints a compact summary of the final simulation state and event totals.
+
 ### Immune learning
 
 Immune cells track the learning level.
@@ -146,7 +152,6 @@ In addition, the update scheme is intentionally a simplified randomized sequenti
 
 Future releases may add features such as:
 
-- statistics and time-series tracking
 - CSV data export
 - Jupyter notebook analysis
 
@@ -161,6 +166,7 @@ This project demonstrates Python programming, scientific modeling, and clean sof
 - typed Python code
 - stochastic simulation methods
 - biologically motivated abstractions
+- simulation statistics and summary reporting
 - readability and extensibility
 
 It shows how scientific ideas can be translated into working code, how a multi-file Python project can be organized clearly, and how meaningful extensions can be incorporated.

@@ -5,6 +5,7 @@ import constants
 from treatment import get_treatment_death_boost, is_treatment_active
 from validation import validate_constants
 from grid import Grid
+from stats import SimulationStats
 from utils import print_grid
 from visualization import grid_to_rgb_array, show_grid, save_animation
 
@@ -26,6 +27,7 @@ def run_simulation() -> None:
 
     animation_frames = []
     step = 0
+    stats = SimulationStats()
 
     # Run the simulation over time
     for step in range(constants.STEPS + 1):
@@ -37,22 +39,34 @@ def run_simulation() -> None:
                 step % constants.ANIMATION_INTERVAL == 0):
             animation_frames.append(grid_to_rgb_array(grid.grid))
 
+        treatment_active = is_treatment_active(step)
+        stats.record_step(step, grid.grid, treatment_active)
+
         if not grid.has_tumor_cells():
             print(f"Tumor eradicated at step {step}.")
+            stats.set_stop_reason("tumor_eradicated")
             break
 
         if grid.tumor_reached_border():
             print(f"Tumor reached the grid border at step {step}.")
+            stats.set_stop_reason("tumor_reached_border")
             break
 
         if step < constants.STEPS:
             treatment_death_boost = get_treatment_death_boost(step)
 
-            if is_treatment_active(step):
+            if treatment_active:
                 print(f"Treatment is active at step {step}.")
                 print()
 
-            grid.step(treatment_death_boost)
+            event_counts = grid.step(treatment_death_boost)
+
+            if treatment_active:
+                event_counts["treatment_active_steps"] = 1
+
+            stats.update_events(event_counts)
+
+    stats.print_summary()
 
     if constants.SAVE_ANIMATION:
         save_animation(animation_frames, constants.ANIMATION_FILENAME)

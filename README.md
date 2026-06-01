@@ -40,7 +40,7 @@ The goal is not clinical realism. Instead, the aim is to provide a readable, ext
 `main.py` — program entry point\
 `simulation.py` — simulation control loop\
 `treatment.py` — treatment protocol logic\
-`stats.py` — simulation statistics and summary reporting\
+`stats.py` — simulation statistics, summary reporting, and CSV export\
 `grid.py` — spatial grid logic, timestep updates, and cell interactions\
 `cell.py` — `TumorCell` and `ImmuneCell` classes\
 `constants.py` — tunable biological and simulation parameters\
@@ -94,6 +94,8 @@ Visualization colors:
 - darker green = higher immune learning
 - white = empty space
 
+If `SAVE_CSV` is `True`, the program saves timestep-by-timestep statistics and the final summary using `TIME_SERIES_CSV_FILENAME` and `SUMMARY_CSV_FILENAME`.
+
 If `TREATMENT_ENABLED` is `True`, treatment pulses are applied according to `TREATMENT_START_STEP`, `TREATMENT_INTERVAL`, and `TREATMENT_DURATION`.
 
 ## Key Modeling Features
@@ -115,7 +117,7 @@ Tumor death resistance reduces both baseline and treatment-induced death probabi
 
 ### Simulation statistics
 
-The project tracks cell counts, mean tumor adaptation, mean immune learning, treatment activity, and cumulative event counts over time. At the end of each run, it prints a compact summary of the final simulation state and event totals.
+The project tracks cell counts, mean tumor adaptation, mean immune learning, treatment activity, and cumulative event counts over time. At the end of each run, it prints a compact summary of the final simulation state and event totals. The project can also export both time-series and summary statistics as CSV files.
 
 ### Immune learning
 
@@ -150,12 +152,7 @@ In addition, the update scheme is intentionally a simplified randomized sequenti
 
 ## Planned Future Extensions
 
-Future releases may add features such as:
-
-- CSV data export
-- Jupyter notebook analysis
-
-These extensions are intended to build on the current codebase while preserving its modular structure.
+Future releases may add features such as Jupyter notebook analysis. These extensions are intended to build on the current codebase while preserving its modular structure.
 
 ## Why This Project
 

@@ -79,6 +79,27 @@ def validate_constants() -> None:
             f"got {constants.ANIMATION_FILENAME!r}."
         )
 
+    # --- Data export ---
+
+    _ensure_boolean("SAVE_CSV", constants.SAVE_CSV)
+    _ensure_nonempty_string(
+        "TIME_SERIES_CSV_FILENAME", constants.TIME_SERIES_CSV_FILENAME
+    )
+    if not constants.TIME_SERIES_CSV_FILENAME.lower().endswith(".csv"):
+        raise ValueError(
+            f"TIME_SERIES_CSV_FILENAME must end with .csv, "
+            f"got {constants.TIME_SERIES_CSV_FILENAME!r}."
+        )
+
+    _ensure_nonempty_string(
+        "SUMMARY_CSV_FILENAME", constants.SUMMARY_CSV_FILENAME
+    )
+    if not constants.SUMMARY_CSV_FILENAME.lower().endswith(".csv"):
+        raise ValueError(
+            f"SUMMARY_CSV_FILENAME must end with .csv, "
+            f"got {constants.SUMMARY_CSV_FILENAME!r}."
+        )
+
     # --- Treatment protocol ---
 
     _ensure_boolean("TREATMENT_ENABLED", constants.TREATMENT_ENABLED)

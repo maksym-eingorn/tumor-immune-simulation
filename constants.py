@@ -20,6 +20,15 @@ ANIMATION_INTERVAL = 1
 # Output filename for the animation
 ANIMATION_FILENAME = "tumor_immune_simulation.gif"
 
+# --- Data export ---
+
+# Save simulation statistics as CSV files after the run
+SAVE_CSV = True
+# Output filename for timestep-by-timestep statistics
+TIME_SERIES_CSV_FILENAME = "simulation_time_series.csv"
+# Output filename for the final summary
+SUMMARY_CSV_FILENAME = "simulation_summary.csv"
+
 # --- Treatment protocol ---
 
 # Enable scheduled cytotoxic treatment pulses

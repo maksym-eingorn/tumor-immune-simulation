@@ -68,6 +68,10 @@ def run_simulation() -> None:
 
     stats.print_summary()
 
+    if constants.SAVE_CSV:
+        stats.export_time_series_csv(constants.TIME_SERIES_CSV_FILENAME)
+        stats.export_summary_csv(constants.SUMMARY_CSV_FILENAME)
+
     if constants.SAVE_ANIMATION:
         save_animation(animation_frames, constants.ANIMATION_FILENAME)
 

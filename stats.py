@@ -1,5 +1,6 @@
-# statistics.py
+# stats.py
 
+import csv
 from dataclasses import dataclass, field
 from cell import TumorCell, ImmuneCell
 
@@ -115,6 +116,28 @@ class SimulationStats:
             "final_mean_immune_learning": final_record["mean_immune_learning"],
             **self.event_totals,
         }
+
+    def export_time_series_csv(self, filename: str) -> None:
+        """Export timestep-by-timestep simulation statistics to a CSV file."""
+        if not self.time_series:
+            return
+
+        fieldnames = list(self.time_series[0].keys())
+
+        with open(filename, mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerows(self.time_series)
+
+    def export_summary_csv(self, filename: str) -> None:
+        """Export the final summary of the simulation to a CSV file."""
+        summary = self.final_summary()
+        fieldnames = list(summary.keys())
+
+        with open(filename, mode="w", newline="", encoding="utf-8") as file:
+            writer = csv.DictWriter(file, fieldnames=fieldnames)
+            writer.writeheader()
+            writer.writerow(summary)
 
     def print_summary(self) -> None:
         """Print a compact summary of the simulation run."""

@@ -150,10 +150,6 @@ This is a deliberately simplified model. It does not currently include, in parti
 
 In addition, the update scheme is intentionally a simplified randomized sequential approximation rather than a fully synchronous biophysical simulation.
 
-## Planned Future Extensions
-
-Future releases may add features such as Jupyter notebook analysis. These extensions are intended to build on the current codebase while preserving its modular structure.
-
 ## Why This Project
 
 This project demonstrates Python programming, scientific modeling, and clean software structure. It emphasizes:
